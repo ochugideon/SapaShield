@@ -1,0 +1,45 @@
+from PyQt5.QtWidgets import QApplication, QMainWindow, QLabel, QLineEdit, QPushButton
+from PyQt5 import uic
+import sys
+
+class UI(QMainWindow):
+    def __init__(self):
+        super(UI, self).__init__()
+
+        uic.loadUi('myinter.ui', self)
+
+        self.setStyleSheet('background-color: #ffffc9')
+        
+        self.label_1 = self.findChild(QLabel, 'label_1')
+        self.label_2 = self.findChild(QLabel, 'label_2')
+        self.input_field = self.findChild(QLineEdit, 'input_field')
+        self.button = self.findChild(QPushButton, 'my_button')
+        self.close_button = self.findChild(QPushButton, 'close_button')
+
+        
+        self.button.clicked.connect(self.message)
+        self.close_button.clicked.connect(self.close_window)
+
+        self.show()
+
+    def message(self):
+
+        message = 'Welcome To Expense Tracker.'
+        
+        text_entered = self.input_field.text()
+
+        if text_entered:
+            self.label_1.setText(f'Hello {text_entered}!')
+            self.input_field.setText('')
+
+        else:
+            self.label_1.setText(message)
+
+    def close_window(self):
+        self.close()
+
+app = QApplication(sys.argv)
+UIWindow = UI()
+
+
+app.exec_()

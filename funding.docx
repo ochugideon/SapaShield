@@ -1,0 +1,14 @@
+
+# class Funding(QMainWindow):
+#     funding_done_signal = pyqtSignal(float)
+
+#     def __init__(self):
+#         super(Funding, self).__init__()
+#         self.wallet_balance = 0
+
+        
+
+#         uic.loadUi('funding_window.ui', self)
+
+#         self.ammount_field = self.findChild(QLineEdit, 'ammount')
+#         self.properties()
